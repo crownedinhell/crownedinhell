@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crowned in Hell</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Crowned in Hell is a dark action RPG for phones, played offline. Ten heroines, five realms and one throne. Coming soon to Google Play and the App Store.">
+<meta property="og:title" content="Crowned in Hell">
+<meta property="og:description" content="You want your life back? Climb to Lucifer's throne and take it. A dark action RPG for phones.">
+<meta property="og:image" content="https://crownedinhell.com/img/share.jpg">
+<meta property="og:url" content="https://crownedinhell.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0607">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+#ash{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.bar{position:fixed;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:0 34px;padding:14px var(--gut);font-size:.95em;transition:transform .35s}
+.bar::before{content:"";position:absolute;z-index:-1;inset:0 0 -40px;background:linear-gradient(#0c0607e6,transparent);pointer-events:none}
+.bar.off{transform:translateY(-130%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
+.bar a{color:var(--bone);text-decoration:none;padding:10px 0}.bar a:hover{color:var(--gold)}
+.bar button{margin-left:auto;padding:10px 0;display:flex;align-items:center;gap:10px}.bar button:hover{color:var(--gold)}
+.bar i{display:flex;gap:3px;align-items:flex-end;height:16px}.bar i b{width:3px;height:4px;background:var(--gold)}
+.bar .on i b{animation:eq .9s infinite alternate}.bar .on i b:nth-child(2){animation-duration:.6s}.bar .on i b:nth-child(3){animation-duration:.75s}
+@keyframes eq{to{height:16px}}
+
+/* the throne */
+.throne{position:relative;height:230vh;height:230svh}
+.throne .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0405}
+.throne canvas,.throne .still{position:absolute;inset:0;width:100%;height:100%}
+.throne canvas,.last canvas{opacity:0}
+.throne .still{object-fit:cover;object-position:50% 60%}
+.front{position:absolute;z-index:1;inset:auto 0 0;text-align:center;padding:0 20px clamp(18px,3.4vh,40px);will-change:transform,opacity}
+.front h1{width:min(82vw,36svh,470px);margin:0 auto}
+.front h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 26px #0a0405) drop-shadow(0 2px 14px #0a0405)}
+.forge{animation:forge 1.9s .25s both cubic-bezier(.3,.1,.2,1)}
+@keyframes forge{0%{clip-path:circle(0 at 50% 62%);filter:brightness(5) saturate(1.6) blur(6px)}55%{filter:brightness(2.6) saturate(1.4) blur(1px)}100%{clip-path:circle(75% at 50% 62%);filter:none}}
+.front .line{margin:12px auto 18px;max-width:26em;text-shadow:0 1px 10px #000,0 0 30px #000}
+.front .row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center}
+.front .soon{margin:14px 0 0;text-shadow:0 1px 8px #000}
+
+/* her offer */
+.offer{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#0a0708}
+.offer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:opacity .5s}
+.offer #deal{opacity:0}.offer.live #deal{opacity:1}
+.offer::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0708,transparent 22%,transparent 50%,#0a0708f2 96%);pointer-events:none}
+.offer .say{position:absolute;z-index:2;inset:auto var(--gut) clamp(34px,7vh,76px);display:flex;flex-wrap:wrap;gap:22px 48px;align-items:flex-end;justify-content:space-between}
+.offer blockquote{margin:0;font:600 clamp(40px,5.6vw,92px)/.95 var(--got);max-width:11.5em;min-height:1.9em;display:flex;align-items:flex-end;text-shadow:0 2px 24px #000}
+
+/* trailer */
+.film{display:grid;place-items:center;padding:14vh var(--gut)}
+.film .frame{position:relative;width:min(100%,1280px,128vh);aspect-ratio:16/9;overflow:hidden;background:#000;box-shadow:0 0 0 1px #fcbc6055,0 0 120px #d2232a40}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film.play #reel{object-fit:contain;z-index:2;background:#000}
+.film #reel{visibility:hidden}.film.play #reel{visibility:visible}
+.film button{position:absolute;z-index:1;inset:0;width:100%;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(#0c060780,#0c06071a 60%);font:600 clamp(40px,5.6vw,88px)/.9 var(--got);text-shadow:0 2px 30px #000}
+.film.play button{display:none}
+.film button::before{content:"";width:1em;height:1em;background:var(--gold);clip-path:polygon(16% 4%,96% 50%,16% 96%);transition:transform .25s}.film button:hover::before{transform:scale(1.15)}
+.film small{font:500 max(18px,.9vw)/1 "Alegreya Sans",sans-serif}
+
+/* the ten */
+.ten{--c:#ff9a3d;position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:#120809}
+.take{position:absolute;inset:0;overflow:hidden}
+.take video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.take::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 84% 34%,color-mix(in srgb,var(--c) 17%,transparent),transparent),linear-gradient(90deg,transparent 46%,#0c060780 78%),linear-gradient(#0c0607,transparent 16%,transparent 62%,#0c0607 97%)}
+.cut{position:absolute;z-index:3;top:-10%;left:0;width:5px;height:120%;background:#fff;box-shadow:0 0 26px 8px var(--c),0 0 90px 22px var(--c);opacity:0;pointer-events:none}
+.who{position:absolute;z-index:2;left:50%;right:var(--gut);top:clamp(72px,9.6vh,120px)}
+.who h2{font-size:clamp(86px,12.4vw,300px);line-height:.72;color:var(--c);margin-left:-.04em;text-shadow:0 4px 40px #0c0607}
+.who .line{font-size:clamp(24px,2.5vw,56px);line-height:1.1;margin:calc(2.4vw + 16px) 0 clamp(20px,3.4vh,36px);max-width:16em;text-shadow:0 1px 14px #000}
+.moves{display:grid;grid-template-columns:min(38vh,50%) 1fr;gap:26px;align-items:stretch}
+.moves .see{position:relative;aspect-ratio:1;background:#000 url(img/skillstills.webp) 0 0/3000% 100%;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+.moves .see video{width:100%;height:100%;display:block;object-fit:cover}
+.moves ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.moves li{flex:1;display:flex}
+.moves li button{position:relative;display:grid;grid-template-columns:clamp(60px,3.6vw,96px) 1fr;gap:16px;align-items:center;text-align:left;width:100%;padding:8px 0;opacity:.62;transition:opacity .2s}
+.moves li button:hover{opacity:1}.moves li button[aria-pressed=true]{opacity:1}
+.moves li i{width:100%;aspect-ratio:1;background:url(img/skills.webp) 0 0/auto 100%}
+.moves li b{display:block;font:600 clamp(25px,2vw,50px)/1 var(--got)}.moves li button[aria-pressed=true] b{color:var(--c)}
+.moves li span{display:block;line-height:1.25;margin-top:4px}
+.moves li u{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--c);transform:scaleX(0);transform-origin:0 0}
+.faces{position:absolute;z-index:3;inset:auto 0 0;display:flex;justify-content:center;gap:clamp(4px,.7vw,12px);padding:0 var(--gut) 26px;overflow-x:auto;scrollbar-width:none}
+.faces button{flex:0 1 clamp(100px,6.4vw,170px);min-width:70px;text-align:center;font:500 1.1em/1.1 var(--got);color:var(--ash);transition:transform .25s,color .2s}
+.faces span{display:block;height:clamp(84px,5.4vw,142px);margin-bottom:7px;overflow:hidden;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);background:url(img/faces.webp) 0 50%/1000% auto;filter:saturate(.35) brightness(.6);transition:filter .25s}
+.faces button:hover span{filter:none}.faces button:hover{color:var(--bone)}
+.faces button[aria-pressed=true]{color:var(--h);transform:translateY(-10px)}.faces button[aria-pressed=true] span{filter:none}
+
+/* the climb */
+.climb{position:relative;height:620vh;height:620svh}
+.climb .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0405}
+.realm{position:absolute;inset:0;visibility:hidden;will-change:transform}
+.realm .far{position:absolute;inset:-14% -2% -14%;background-size:cover;background-position:50% 50%;mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.realm::after{content:"";position:absolute;inset:-14% 0;mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);background:linear-gradient(90deg,#0c0607d9,#0c060766 38%,transparent 62%),linear-gradient(transparent 58%,#0c0607cc)}
+.pack{position:absolute;z-index:1;right:0;bottom:0;width:66%;height:78%}
+.pack img{position:absolute;bottom:0;object-fit:contain;object-position:50% 100%}
+.pack .sil{height:var(--s);left:var(--x);bottom:var(--b);transform:translateX(-50%);opacity:.93}
+.pack .boss{height:92%;left:50%;transform:translateX(-50%);max-width:92%}
+.tell::before{content:"";position:absolute;z-index:-1;inset:-60px -90px -80px -140px;background:radial-gradient(closest-side,#0c0607cc,transparent)}
+.tell{position:absolute;z-index:2;left:calc(var(--gut) + 46px);bottom:clamp(40px,11vh,120px);width:min(30em,44vw)}
+.tell h3{font-size:clamp(50px,6.6vw,112px);line-height:.84;margin-bottom:22px;text-shadow:0 2px 30px #000}
+.tell p{font-size:1.1em;line-height:1.4;max-width:27em;margin:0 0 12px;text-shadow:0 1px 10px #000}
+.tell .also{color:var(--ash);font-size:.95em;margin:0}
+.rail{position:absolute;z-index:3;left:var(--gut);top:16vh;bottom:11vh;width:16px}
+.rail::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#fcbc6099 0 9px,transparent 9px 14px)}
+.rail b{position:absolute;left:0;bottom:0;width:16px;height:16px;margin-bottom:-8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 22px 5px #ff7a2a}
+.rail button{position:absolute;left:-12px;width:40px;height:40px;margin-bottom:-20px;display:grid;place-items:center}.rail button::before{content:"";width:10px;height:10px;transform:rotate(45deg);background:#1a0c0b;border:2px solid var(--gold)}
+.climb h2{position:absolute;z-index:3;left:calc(var(--gut) + 46px);top:clamp(80px,11vh,120px);font-size:clamp(28px,2.6vw,40px);text-shadow:0 1px 12px #000}
+
+/* gates */
+.gates{position:relative;padding:15vh 0 0}
+.gates h2{padding:0 var(--gut);margin-bottom:6vh;max-width:11em}
+.doors{display:flex;height:min(86vh,1300px)}
+.door{position:relative;flex:1 1 0;overflow:hidden;text-align:left;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1);display:block;cursor:default}
+.door img{position:absolute;left:50%;top:0;height:112%;width:max(100%,44vw);max-width:none;object-fit:cover;object-position:50% 30%;transform:translateX(-50%);filter:brightness(.5) saturate(.6);transition:filter .5s}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0c0607f0 96%)}
+.door h3{position:absolute;z-index:1;left:50%;bottom:34px;transform-origin:0 50%;transform:rotate(-90deg);white-space:nowrap;font-size:clamp(34px,3vw,50px);transition:opacity .25s;text-shadow:0 1px 16px #000}
+.door div{position:absolute;z-index:1;left:34px;bottom:34px;width:min(27em,40vw);opacity:0;transition:opacity .3s;pointer-events:none}
+.door div strong{display:block;font:600 clamp(44px,4.6vw,78px)/.9 var(--got);margin-bottom:14px}.door div p{margin:0 0 6px;font-size:1.05em;line-height:1.4}.door div em{font-style:normal;color:var(--gold)}
+.door[aria-expanded=true]{flex-grow:4.2}.door[aria-expanded=true] img{filter:none}.door[aria-expanded=true] h3{opacity:0}.door[aria-expanded=true] div{opacity:1;transition-delay:.28s}
+.door:not([aria-expanded=true]):hover img{filter:brightness(.8)}
+
+/* the end */
+.last{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:#0a0405}
+.last canvas,.last .still{position:absolute;inset:0;width:100%;height:100%}.last .still{object-fit:cover;object-position:50% 40%}
+.last::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(var(--pit),transparent 14%,transparent 64%,#070304e6 88%,#070304);pointer-events:none}
+.last .say{position:absolute;z-index:2;inset:auto 20px clamp(18px,3.6vh,46px);text-align:center}
+.last h2{font-size:min(8.4vw,12.5vh,136px);text-shadow:0 4px 40px #000}
+.last p{margin:12px auto 0;max-width:60em;text-shadow:0 1px 10px #000;text-wrap:balance}
+
+@media(max-width:860px){
+.bar{gap:0 20px;font-size:17px;padding-block:8px}.bar .word{display:none}
+.front h1{width:min(56vw,28svh)}.front .line{font-size:19px;line-height:1.2;margin:8px auto 12px;max-width:17em}.front .btn{padding:14px 28px 16px;font-size:24px}.front .soon{font-size:16px;line-height:1.3;margin-top:10px;text-wrap:balance}
+.last h2{font-size:15vw}.offer .say{flex-direction:column;align-items:flex-start}
+.film{padding:44px 0}.film button{font-size:44px;gap:8px}
+.ten{height:auto;min-height:0;overflow:clip}
+.take{position:absolute;height:120vw;inset:0 0 auto}.take video{object-position:17% 0}.take::after{background:linear-gradient(#0c0607,transparent 14%,transparent 50%,#0c0607 99%)}
+.who{position:relative;left:auto;right:auto;top:auto;padding:88vw 20px 0}.who h2{font-size:27vw}.who .line{margin:26px 0 22px}
+.moves{grid-template-columns:1fr;gap:12px}.moves .see{max-height:92vw}.moves li button{min-height:84px}
+.faces{position:sticky;bottom:0;justify-content:flex-start;margin-top:14px;padding:22px 20px 12px;background:linear-gradient(transparent,#0c0607 24%)}.faces button{flex:0 0 74px;font-size:18px}.faces span{height:64px;margin-bottom:4px}
+.pack{width:100%;height:54%;bottom:34%}.realm::after{background:linear-gradient(transparent 40%,#0c0607e6 66%)}
+.tell{left:58px;right:20px;width:auto;bottom:30px;min-height:32%}.tell h3{font-size:14vw;margin-bottom:12px}.tell p{font-size:18px}.tell .also{font-size:16px}.climb h2{left:58px;font-size:26px;top:64px}
+.doors{flex-direction:column;height:auto}.door{cursor:pointer}.door{flex:none;height:96px;transition:height .5s}.door[aria-expanded=true]{height:118vw}.door img{width:100%;height:100%;min-height:118vw;object-position:50% 50%}.door h3{transform:none;left:20px;bottom:28px}.door div{left:20px;right:20px;width:auto;bottom:24px}
+}
+@media(max-height:760px) and (min-width:861px){.who{top:72px}.who h2{font-size:min(12.4vw,24vh)}.who .line{margin:26px 0 14px}.moves{grid-template-columns:min(250px,33vh) 1fr}.faces span{height:62px}.moves li button{grid-template-columns:52px 1fr}}
+</style>
+</head>
+<body>
+<canvas id="ash" aria-hidden="true"></canvas>
+<header class="bar" id="bar"><a href="#ten">Heroines</a><a href="#climb">Realms</a><a href="#gates">Gates</a><a href="#film">Trailer</a><button type="button" id="snd" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span class="word">Sound</span></button></header>
+
+<main>
+<section class="throne" id="throne">
+  <div class="pin">
+    <picture><source media="(max-aspect-ratio:85/100)" srcset="img/throne_tall.webp"><img class="still" src="img/throne_wide.webp" alt="Lucifer on her throne with six wings spread, and the ten heroines standing below her"></picture>
+    <canvas id="gl1" aria-hidden="true"></canvas>
+    <div class="front" id="front">
+      <h1 class="forge"><img src="img/logo.svg" alt="Crowned in Hell" width="1552" height="909"></h1>
+      <p class="line">You want your life back? Climb to my throne and take it.</p>
+      <a class="btn" id="go" href="#film">Watch the trailer</a>
+      <p class="soon">A dark action RPG for phones, coming soon to Google Play and the App Store</p>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="offer">
+  <video class="live" src="video/stare.mp4" poster="img/deal.webp" muted loop playsinline aria-label="Lucifer looks at you"></video>
+  <video id="deal" src="video/deal.mp4" preload="none" playsinline></video>
+  <div class="say"><blockquote id="words" aria-live="polite">She took your name, your memories and your life.</blockquote><button class="btn" type="button" id="hear">Hear her offer</button></div>
+</section>
+
+<section class="film" id="film">
+  <div class="frame" id="frame">
+    <video class="live" src="video/tease.mp4" poster="img/trailer.webp" muted loop playsinline aria-hidden="true"></video>
+    <video id="reel" src="video/trailer.mp4" preload="none" playsinline controls></video>
+    <button type="button" id="play">See the climb<small>Trailer with sound, 30 seconds</small></button>
+  </div>
+</section>
+
+<section class="ten" id="ten">
+  <div id="takes"></div><div class="cut" id="cut"></div>
+  <div class="who">
+    <h2 id="hn"></h2><p class="line" id="hl"></p>
+    <div class="moves"><div class="see"><video id="see" muted playsinline autoplay aria-label="The skill in the game"></video></div><ul id="mv"></ul></div>
+  </div>
+  <div class="faces" id="faces" role="group" aria-label="Choose a heroine"></div>
+</section>
+
+<section class="climb" id="climb">
+  <div class="pin" id="cpin"><h2>The way up</h2><div class="rail" id="rail"><b id="mark"></b></div></div>
+</section>
+
+<section class="gates" id="gates">
+  <h2>Five more gates, if you dare</h2>
+  <div class="doors" id="doors">
+    <button type="button" class="door" aria-expanded="false"><img loading="lazy" src="img/gate_colosseum.webp" alt=""><h3>Colosseum of Sorrows</h3><div><strong>Colosseum of Sorrows</strong><p>Duel the other heroines one on one, at your own level. Win ten and the arena's aura is yours.</p></div></button>
+    <button type="button" class="door" aria-expanded="false"><img loading="lazy" src="img/gate_spire.webp" alt=""><h3>The Wraith Spire</h3><div><strong>The Wraith Spire</strong><p>Fight up through wraiths and dead knights for your charms. The Wraith King holds the top.</p></div></button>
+    <button type="button" class="door" aria-expanded="true"><img loading="lazy" src="img/gate_babel.webp" alt=""><h3>Babel</h3><div><strong>Babel</strong><p>A tower that is never built the same way twice. See how high you get.</p><p><em>Opens at level 50</em></p></div></button>
+    <button type="button" class="door" aria-expanded="false"><img loading="lazy" src="img/gate_womb.webp" alt=""><h3>The Womb of Lilith</h3><div><strong>The Womb of Lilith</strong><p>Eleven floors down. Every gift you take is also a curse, and Lilith waits at the bottom.</p><p><em>Opens at level 50</em></p></div></button>
+    <button type="button" class="door" aria-expanded="false"><img loading="lazy" src="img/gate_leveling.webp" alt=""><h3>The Hive Queen's Palace</h3><div><strong>The Hive Queen's Palace</strong><p>Swarm after swarm of hell insects. The quickest way to raise a new heroine.</p><p><em>Opens with your first level 50 heroine</em></p></div></button>
+  </div>
+</section>
+
+<section class="last" id="last">
+  <img class="still" src="img/crown.webp" alt="Lucifer wearing the burning crown" loading="lazy">
+  <canvas id="gl2" aria-hidden="true"></canvas>
+  <div class="say"><h2>Come and take it.</h2><p>Coming soon to Google Play and the App Store. Played offline, with no ads and no account.</p></div>
+</section>
+</main>
+<footer><div><span>© 2026 Crowned in Hell</span><nav aria-label="Pages"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
