@@ -28,9 +28,12 @@
 /* the throne */
 .throne{position:relative;height:230vh;height:230svh}
 .throne .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0405}
-.throne canvas,.throne .still{position:absolute;inset:0;width:100%;height:100%}
+.throne canvas{position:absolute;inset:0;width:100%;height:100%}
 .throne canvas,.last canvas{opacity:0}
-.throne .still{object-fit:cover;object-position:50% 60%}
+/* without the living painting the same picture stands still: the ten always fit the width here too */
+.throne .still{--w:max(100vw,min(137.7vw,291.6svh));--h:calc(var(--w)*.42867);position:absolute;left:50%;top:min(77svh - var(--h)*.8,10svh);width:var(--w);max-width:none;height:var(--h);transform:translateX(-50%);-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 13%,#000 84%,transparent)}
+.throne picture::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,#0c0607e6 74%,#0c0607 86%)}
+@media(max-aspect-ratio:85/100){.throne .still{--w:max(100vw,min(161.3vw,84.8svh));--h:calc(var(--w)*1.2503);top:min(77svh - var(--h)*.86,10svh)}}
 .front{position:absolute;z-index:1;inset:auto 0 0;text-align:center;padding:0 20px clamp(18px,3.4vh,40px);will-change:transform,opacity}
 .front h1{width:min(82vw,36svh,470px);margin:0 auto}
 .front h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 26px #0a0405) drop-shadow(0 2px 14px #0a0405)}
