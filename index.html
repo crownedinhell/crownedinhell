@@ -87,10 +87,11 @@
 .faces button:hover span{filter:none}.faces button:hover{color:var(--bone)}
 .faces button[aria-pressed=true]{color:var(--h);transform:translateY(-10px)}.faces button[aria-pressed=true] span{filter:none}
 
-/* the climb */
-.climb{position:relative;height:620vh;height:620svh}
-.climb .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0405}
-.realm{position:absolute;inset:0;visibility:hidden;will-change:transform}
+/* the way: five places one under the other at the speed of the page; only the path stays in view */
+.climb{position:relative;background:#0a0405}
+.climb .pin{position:relative;overflow:hidden;overflow:clip;display:flex;flex-direction:column}
+.hud{position:absolute;z-index:3;inset:0;pointer-events:none}.hold{position:sticky;top:0;height:100vh;height:100svh}.rail button{pointer-events:auto}
+.realm{position:relative;height:100vh;height:100svh;min-height:560px}
 .realm .far{position:absolute;inset:-14% -2% -14%;background-size:cover;background-position:50% 50%;mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .realm::after{content:"";position:absolute;inset:-14% 0;mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);background:linear-gradient(90deg,#0c0607d9,#0c060766 38%,transparent 62%),linear-gradient(transparent 58%,#0c0607cc)}
 .pack{position:absolute;z-index:1;right:0;bottom:0;width:66%;height:78%}
@@ -104,8 +105,8 @@
 .tell .also{color:var(--ash);font-size:.95em;margin:0}
 .rail{position:absolute;z-index:3;left:var(--gut);top:16vh;bottom:11vh;width:16px}
 .rail::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#fcbc6099 0 9px,transparent 9px 14px)}
-.rail b{position:absolute;left:0;bottom:0;width:16px;height:16px;margin-bottom:-8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 22px 5px #ff7a2a}
-.rail button{position:absolute;left:-12px;width:40px;height:40px;margin-bottom:-20px;display:grid;place-items:center}.rail button::before{content:"";width:10px;height:10px;transform:rotate(45deg);background:#1a0c0b;border:2px solid var(--gold)}
+.rail b{position:absolute;left:0;top:0;width:16px;height:16px;margin-top:-8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 22px 5px #ff7a2a}
+.rail button{position:absolute;left:-12px;width:40px;height:40px;margin-top:-20px;display:grid;place-items:center}.rail button::before{content:"";width:10px;height:10px;transform:rotate(45deg);background:#1a0c0b;border:2px solid var(--gold)}
 .climb h2{position:absolute;z-index:3;left:calc(var(--gut) + 46px);top:clamp(80px,11vh,120px);font-size:clamp(28px,2.6vw,40px);text-shadow:0 1px 12px #000}
 
 /* gates */
@@ -126,22 +127,29 @@
 .last canvas,.last .still{position:absolute;inset:0;width:100%;height:100%}.last .still{object-fit:cover;object-position:50% 40%}
 .last::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(var(--pit),transparent 14%,transparent 64%,#070304e6 88%,#070304);pointer-events:none}
 .last .say{position:absolute;z-index:2;inset:auto 20px clamp(18px,3.6vh,46px);text-align:center}
-.last h2{font-size:min(8.4vw,12.5vh,136px);text-shadow:0 4px 40px #000}
+.last h2{font-size:min(6.6vw,9.4vh,104px);text-shadow:0 4px 40px #000}
 .last p{margin:12px auto 0;max-width:60em;text-shadow:0 1px 10px #000;text-wrap:balance}
 
 @media(max-width:860px){
 .bar{gap:0 20px;font-size:17px;padding-block:8px}.bar .word{display:none}
 .front h1{width:min(56vw,28svh)}.front .line{font-size:19px;line-height:1.2;margin:8px auto 12px;max-width:17em}.front .btn{padding:14px 28px 16px;font-size:24px}.front .soon{font-size:16px;line-height:1.3;margin-top:10px;text-wrap:balance}
-.last h2{font-size:15vw}.offer .say{flex-direction:column;align-items:flex-start}
+.last h2{font-size:min(10.6vw,64px);white-space:nowrap}.last p{font-size:16px;line-height:1.35;margin-top:8px}.offer .say{flex-direction:column;align-items:flex-start}
 .film{padding:44px 0}.film button{font-size:44px;gap:8px}
 .ten{height:auto;min-height:0;overflow:clip}
 .take{position:absolute;height:120vw;inset:0 0 auto}.take video{object-position:17% 0}.take::after{background:linear-gradient(#0c0607,transparent 14%,transparent 50%,#0c0607 99%)}
 .who{position:relative;left:auto;right:auto;top:auto;padding:88vw 20px 0}.who h2{font-size:27vw}.who .line{margin:26px 0 22px}
 .moves{grid-template-columns:1fr;gap:12px}.moves .see{max-height:92vw}.moves li button{min-height:84px}
 .faces{position:sticky;bottom:0;justify-content:flex-start;margin-top:14px;padding:22px 20px 12px;background:linear-gradient(transparent,#0c0607 24%)}.faces button{flex:0 0 74px;font-size:18px}.faces span{height:64px;margin-bottom:4px}
-.pack{width:100%;height:54%;bottom:34%}.realm::after{background:linear-gradient(transparent 40%,#0c0607e6 66%)}
-.tell{left:58px;right:20px;width:auto;bottom:30px;min-height:32%}.tell h3{font-size:14vw;margin-bottom:12px}.tell p{font-size:18px}.tell .also{font-size:16px}.climb h2{left:58px;font-size:26px;top:64px}
-.doors{flex-direction:column;height:auto}.door{cursor:pointer}.door{flex:none;height:96px;transition:height .5s}.door[aria-expanded=true]{height:118vw}.door img{width:100%;height:100%;min-height:118vw;object-position:50% 50%}.door h3{transform:none;left:20px;bottom:28px}.door div{left:20px;right:20px;width:auto;bottom:24px}
+/* on a phone the way is a plain page: five places one under the other, nothing held in place */
+:root{--u:min(1vw,.62svh)}.climb{padding-top:64px}.hud,.hold{display:contents}
+.climb h2{position:relative;left:auto;top:auto;padding:0 20px 0 58px;font-size:38px;line-height:1}
+.realm{height:auto;min-height:0;padding-bottom:26px}
+.realm .far{inset:0 0 auto;height:calc(128*var(--u));mask:linear-gradient(transparent,#000 16%,#000 62%,transparent)}.realm::after{inset:0 0 auto;height:calc(128*var(--u));mask:none;background:linear-gradient(transparent 56%,#0a0405b3 80%,transparent)}
+.pack{position:relative;width:auto;height:calc(92*var(--u));margin:calc(18*var(--u)) 8px 0 34px}.pack .boss{max-width:100%}
+.tell{position:relative;left:auto;bottom:auto;width:auto;margin:10px 20px 0 58px}.tell::before{inset:-20px -20px -10px -30px}.tell h3{font-size:max(34px,calc(12.4*var(--u)));line-height:.9;margin-bottom:12px}.tell p{font-size:18px}.tell .also{font-size:16px}
+.rail{top:70px;bottom:40px;left:20px}.rail button{pointer-events:none}
+/* and every gate stands open */
+.doors{flex-direction:column;height:auto;gap:10px}.door,.door[aria-expanded=true]{flex:none;height:calc(100*var(--u));min-height:300px}.door img,.door[aria-expanded=true] img,.door:not([aria-expanded=true]):hover img{width:100%;height:100%;min-height:0;object-position:50% 18%;filter:none}.door h3{display:none}.door div{left:20px;right:20px;width:auto;bottom:20px;opacity:1}.door div strong{font-size:max(34px,calc(11.5*var(--u)));margin-bottom:8px}.door div p{font-size:17px;line-height:1.35}
 }
 @media(max-height:760px) and (min-width:861px){.who{top:72px}.who h2{font-size:min(12.4vw,24vh)}.who .line{margin:26px 0 14px}.moves{grid-template-columns:min(250px,33vh) 1fr}.faces span{height:62px}.moves li button{grid-template-columns:52px 1fr}}
 </style>
@@ -188,7 +196,7 @@
 </section>
 
 <section class="climb" id="climb">
-  <div class="pin" id="cpin"><h2>The way up</h2><div class="rail" id="rail"><b id="mark"></b></div></div>
+  <div class="pin" id="cpin"><div class="hud"><h2>The way to her throne</h2><div class="hold"><div class="rail" id="rail"><b id="mark"></b></div></div></div></div>
 </section>
 
 <section class="gates" id="gates">
@@ -209,6 +217,6 @@
 </section>
 </main>
 <footer><div><span>© 2026 Crowned in Hell</span><nav aria-label="Pages"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav></div></footer>
-<script src="site.js"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>

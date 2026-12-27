@@ -160,7 +160,7 @@ hero(0,true);
 new IntersectionObserver(l=>{tenSeen=l[0].isIntersecting;const v=takes.lastChild.firstChild;if(tenSeen&&!calm){v.play().catch(()=>{});see.play().catch(()=>{})}else{v.pause();see.pause()}},{threshold:.05}).observe(ten);
 addEventListener('keydown',e=>{if(tenSeen&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/VIDEO/.test(document.activeElement.tagName)){const r=ten.getBoundingClientRect();if(Math.abs(r.top)<innerHeight*.6)hero((cur+(e.key==='ArrowRight'?1:9))%10)}});
 
-/* ---------- the way up ---------- */
+/* ---------- the way to her throne ---------- */
 const Z=[
 ['gaol','The Cinder Gaol','You wake in the deepest prison she has. The Jailer keeps the last gate, and every door here is his.','jailer','The Chain Warden, the Knell, the Burnt Matron and the Grindstone stand in his way too.','ember','255,130,50',['warden 17 58 9','knell 30 50 16','matron 78 46 16','grind 92 60 6']],
 ['sea','The Sea of Sins','Islands in red water, and a deadly sin on every one. Wrath grows with each chain he breaks.','wrath','Sloth, Envy, Gluttony, Pride, Greed and Lust came here first.','blood','210,30,40',['sloth 30 34 8','envy 16 58 10','gluttony 6 50 14','pride 74 62 10','greed 95 52 6','lust 86 46 24']],
@@ -170,13 +170,16 @@ const Z=[
 const cpin=$('cpin'),climb=$('climb'),rail=$('rail'),mark=$('mark');
 const RL=Z.map(([k,n,t,b,also,,,sil],i)=>{const r=el('div','realm'),far=el('div','far'),p=el('div','pack'),d=el('div','tell');r.far=far;r.pack=p;r.tell=d;r.img=`url(img/${k}.webp)`;r.set=()=>{if(r.did)return;r.did=1;far.style.backgroundImage=r.img;
     sil.forEach(s=>{const[a,x,h,y]=s.split(' '),m=el('img','sil');m.alt='';m.src=`img/sil/${a}.webp`;m.style.cssText=`--x:${x}%;--s:${h}%;--b:${y}%`;p.append(m)});const m=el('img','boss');m.src=`img/boss/${b}.webp`;m.alt='';p.append(m)};
-  d.append(el('h3','',n),el('p','',t),el('p','also',also));r.append(far,p,d);cpin.prepend(r);
-  const b2=el('button');b2.type='button';b2.setAttribute('aria-label',n);b2.style.bottom=i*25+'%';b2.onclick=()=>scrollTo({top:climb.offsetTop+(i+.3)/5*(climb.offsetHeight-innerHeight),behavior:calm?'auto':'smooth'});rail.append(b2);return r});
-const plate=f=>{const i=Math.floor(f);return i+ss(.62,1,f-i)};
-const goUp=q=>{const f=Math.min(4,plate(cl(q)*4.62));RL.forEach((r,i)=>{const o=i-f,on=Math.abs(o)<1;r.style.visibility=on?'visible':'hidden';if(Math.abs(o)<1.6)r.set();if(!on)return;
-    r.style.transform=`translateY(${-o*100}%)`;r.far.style.transform=`translate(${-M.x*10}px,${o*42}%) scale(${1.04+Math.abs(o)*.12})`;r.pack.style.transform=`translate(${-M.x*26}px,${o*-18}%)`;r.tell.style.opacity=1-ss(.12,.5,Math.abs(o));
+  d.append(el('h3','',n),el('p','',t),el('p','also',also));r.append(far,p,d);r.style.order=i+1;cpin.prepend(r);
+  const b2=el('button');b2.type='button';b2.setAttribute('aria-label',n);b2.onclick=()=>scrollTo({top:climb.offsetTop+r.offsetTop,behavior:calm?'auto':'smooth'});rail.append(b2);return r});
+const flow=matchMedia('(max-width:860px)');
+const settle=()=>{RL.forEach(r=>{for(const e of[r.far,r.pack])e.style.transform='';r.tell.style.opacity='';r.pack.querySelectorAll('.sil').forEach(s=>s.style.translate='')});
+  [...rail.querySelectorAll('button')].forEach((b,i)=>{const h=RL[i].tell.firstChild;b.style.top=flow.matches?h.getBoundingClientRect().top+h.offsetHeight/2-rail.getBoundingClientRect().top+'px':i*25+'%'})};
+const goDown=(y,H)=>{let n=-1;const ph=flow.matches;RL.forEach((r,i)=>{const b=r.getBoundingClientRect();if(b.top<H*2.2&&b.bottom>-H)r.set();if(b.top<H*.5&&b.bottom>H*.5)n=i;if(ph||b.top>H*1.2||b.bottom<-H*.2)return;
+    const o=calm?0:b.top/b.height;r.far.style.transform=`translate(${-M.x*10}px,${-o*11}%) scale(1.04)`;r.pack.style.transform=`translate(${-M.x*26}px,${o*9}%)`;r.tell.style.opacity=1-ss(.5,.9,Math.abs(o));
     r.pack.querySelectorAll('.sil').forEach(s=>s.style.translate=`${M.x*13}px 0`)});
-  mark.style.bottom=f*25+'%';return Math.round(f)};
+  if(ph){const a=rail.getBoundingClientRect();mark.style.top=cl((H*.6-a.top)/a.height)*100+'%'}else mark.style.top=cl((y-climb.offsetTop)/(RL[4].offsetTop||1))*100+'%';return n};
+settle();flow.addEventListener('change',settle);addEventListener('resize',settle);document.fonts&&document.fonts.ready.then(settle);
 
 /* ---------- gates ---------- */
 const doors=[...$('doors').children];const open=d=>doors.forEach(x=>x.setAttribute('aria-expanded',x===d));
@@ -189,7 +192,7 @@ const frameFn=now=>{const dt=Math.min(.05,(now-lt)/1000)||.016,t=now/1000,y=scro
   M.x+=(M.tx-M.x)*Math.min(1,dt*4);M.y+=(M.ty-M.y)*Math.min(1,dt*4);
   const p=cl(y/(throne.offsetHeight-H));if(gl[0])gl[0].p=calm?0:p;
   if(p<1){front.style.transform=calm?'':`translateY(${-p*50}vh)`;front.style.opacity=1-ss(.05,.42,p);front.style.pointerEvents=p>.35?'none':''}
-  const ct=climb.offsetTop,ch=climb.offsetHeight-H;let r=-1;if(y>ct-H*1.5&&y<ct+ch+H)r=goUp((y-ct)/ch);
+  const ct=climb.offsetTop,ch=climb.offsetHeight-H;let r=-1;if(y>ct-H*2.5&&y<ct+ch+H)r=goDown(y,H);
   const m=y+H*.5;if(m>ct&&m<ct+climb.offsetHeight&&r>=0){air=Z[r][5];tint=Z[r][6]}else if(m>ten.offsetTop&&m<ten.offsetTop+ten.offsetHeight){air='hero';tint=H_[cur]}else{air='ember';tint='255,130,60'}
   if(tenSeen&&see.duration){const u=mv.children[mi].querySelector('u');u.style.transform=`scaleX(${(loops+see.currentTime/see.duration)/2})`;[...mv.children].forEach((l,j)=>{if(j!==mi)l.querySelector('u').style.transform='scaleX(0)'})}
   gl.forEach(d=>d.draw(t));if(!calm)fly(dt,t);requestAnimationFrame(frameFn)};
